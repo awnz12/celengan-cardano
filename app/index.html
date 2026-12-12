@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Celengan — Nabung ADA Terkunci Sampai Target</title>
+<meta name="description" content="Celengan: kunci ADA untuk tujuanmu di Cardano Preview testnet. Uang terbuka sedikit demi sedikit sampai tanggal target — bahkan kamu sendiri tidak bisa mengambilnya lebih awal." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='40' fill='%23c96f4a'/%3E%3Crect x='34' y='30' width='32' height='7' rx='3.5' fill='%233b2a20'/%3E%3Ccircle cx='50' cy='14' r='11' fill='%23e9b44c' stroke='%23b9552f' stroke-width='3'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+<!--
+  Import map untuk jalur utama esm.sh: @contracts-library/meshjs diimpor
+  dengan ?external=... supaya memakai instance @meshsdk/core yang sama
+  persis dengan yang dipakai app.js. Kalau esm.sh gagal/timeout, app.js
+  otomatis jatuh ke bundle jsDelivr (+esm) — lihat loadLibs() di app.js.
+-->
+<script type="importmap">
+{
+  "imports": {
+    "@meshsdk/core": "https://esm.sh/@meshsdk/core@1.9.2",
+    "@meshsdk/core-cst": "https://esm.sh/@meshsdk/core-cst@1.9.2",
+    "@contracts-library/meshjs": "https://esm.sh/@contracts-library/meshjs@0.1.0?external=@meshsdk/core,@meshsdk/core-cst"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="testnet-banner" role="note">
+  <span class="banner-dot" aria-hidden="true"></span>
+  Preview testnet — uang mainan. Bukan ADA sungguhan, jangan kirim dana asli ke sini.
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Celengan — ke atas">
+    <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="56" r="38" fill="#c96f4a"/>
+      <rect x="34" y="34" width="32" height="7" rx="3.5" fill="#3b2a20"/>
+      <circle cx="50" cy="16" r="11" fill="#e9b44c" stroke="#b9552f" stroke-width="3"/>
+      <circle cx="38" cy="58" r="4" fill="#3b2a20"/>
+      <ellipse cx="66" cy="62" rx="10" ry="8" fill="#e8a184"/>
+      <circle cx="63" cy="62" r="2" fill="#3b2a20"/><circle cx="69" cy="62" r="2" fill="#3b2a20"/>
+    </svg>
+    <span class="brand-name">Celengan</span>
+  </a>
+  <div class="header-actions">
+    <button id="demoBtn" class="btn btn-ghost" type="button">Lihat contoh</button>
+    <button id="walletBtn" class="btn btn-primary" type="button">Hubungkan wallet</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Tabungan terkunci di Cardano</p>
+      <h1>Seperti celengan tanah liat, tapi tidak bisa dipecah diam-diam.</h1>
+      <p class="hero-lede">
+        Kasih nama tujuanmu — <em>Liburan ke Jepang</em>, <em>Dana darurat</em>,
+        <em>Laptop baru</em> — kunci ADA-nya, pilih tanggal target.
+        Isinya terbuka sedikit demi sedikit seiring waktu, dan sisanya
+        terkunci secara kriptografis: bahkan kamu sendiri tidak bisa
+        mengambilnya lebih awal.
+      </p>
+      <ul class="hero-points">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>Tidak ada jalan pintas.</strong> Kontrak vesting linear hanya melepas bagian yang sudah waktunya.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span><strong>Terbuka bertahap.</strong> Ambil yang sudah terbuka kapan saja; sisanya tetap terkunci dengan jadwal yang sama.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 5.6M4 10V4m0 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>Ada jalan pulang.</strong> Lewat tanggal target + masa tenggang, celengan yang terlupa bisa dipulihkan pemiliknya.</span>
+        </li>
+      </ul>
+      <p class="hero-note" id="libStatus">Menyiapkan pustaka Cardano…</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 340" class="pig-svg" role="img" aria-label="Celengan babi tanah liat">
+        <ellipse cx="210" cy="302" rx="150" ry="18" fill="#e8d5bd"/>
+        <!-- coin -->
+        <g class="coin">
+          <circle cx="210" cy="52" r="30" fill="#e9b44c" stroke="#b9552f" stroke-width="4"/>
+          <text x="210" y="63" text-anchor="middle" font-size="30" font-weight="700" fill="#8a5a12" font-family="inherit">₳</text>
+        </g>
+        <!-- legs -->
+        <rect x="118" y="258" width="30" height="38" rx="10" fill="#a85738"/>
+        <rect x="272" y="258" width="30" height="38" rx="10" fill="#a85738"/>
+        <!-- body -->
+        <ellipse cx="210" cy="196" rx="138" ry="96" fill="#c96f4a"/>
+        <ellipse cx="210" cy="196" rx="138" ry="96" fill="none" stroke="#a85738" stroke-width="3" opacity=".45"/>
+        <!-- clay bands -->
+        <path d="M92 150q118-34 236 0" fill="none" stroke="#e8a184" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        <path d="M84 236q126 36 252 0" fill="none" stroke="#e8a184" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+        <!-- slot -->
+        <rect x="168" y="104" width="84" height="13" rx="6.5" fill="#3b2a20"/>
+        <!-- ear -->
+        <path d="M286 116q34-26 40 8q2 24-28 22q-20-8-12-30z" fill="#a85738"/>
+        <!-- eye + cheek -->
+        <circle cx="296" cy="176" r="8" fill="#3b2a20"/>
+        <circle cx="299" cy="173" r="2.6" fill="#fff8ee"/>
+        <circle cx="272" cy="204" r="13" fill="#e8a184" opacity=".85"/>
+        <!-- snout -->
+        <ellipse cx="338" cy="200" rx="26" ry="21" fill="#e8a184" stroke="#a85738" stroke-width="3"/>
+        <circle cx="330" cy="200" r="4" fill="#3b2a20"/>
+        <circle cx="346" cy="200" r="4" fill="#3b2a20"/>
+        <!-- tail -->
+        <path d="M76 182q-26-6-22-26q3-16 20-12" fill="none" stroke="#a85738" stroke-width="8" stroke-linecap="round"/>
+        <!-- sparkles -->
+        <path d="M96 84l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#e9b44c"/>
+        <path d="M330 66l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#e9b44c" opacity=".8"/>
+      </svg>
+      <div class="hero-art-caption">Masuk gampang. Keluar? Tunggu waktunya.</div>
+    </div>
+  </section>
+
+  <!-- ===================== APP ===================== -->
+  <section class="app-grid" id="appSection">
+    <!-- Create goal -->
+    <div class="card create-card">
+      <h2>Buat celengan baru</h2>
+      <p class="card-sub">Satu tujuan = satu celengan terkunci di chain. Nama tujuan hanya tersimpan di browser ini — chain hanya tahu jumlah &amp; tanggalnya.</p>
+
+      <form id="createForm" novalidate>
+        <label class="field">
+          <span>Nama tujuan</span>
+          <input id="goalName" type="text" maxlength="60" placeholder="mis. Dana darurat" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Jumlah (ADA testnet)</span>
+          <input id="goalAmount" type="number" min="2" step="0.1" inputmode="decimal" placeholder="mis. 50" />
+        </label>
+        <div class="chips" role="group" aria-label="Jumlah cepat">
+          <button type="button" class="chip" data-amount="5">5 ADA</button>
+          <button type="button" class="chip" data-amount="10">10 ADA</button>
+          <button type="button" class="chip" data-amount="50">50 ADA</button>
+          <button type="button" class="chip" data-amount="100">100 ADA</button>
+        </div>
+
+        <label class="field">
+          <span>Tanggal target — celengan terbuka penuh</span>
+          <input id="goalDate" type="datetime-local" />
+        </label>
+        <div class="chips" role="group" aria-label="Tanggal cepat">
+          <button type="button" class="chip" data-minutes="10">10 menit (demo)</button>
+          <button type="button" class="chip" data-days="7">7 hari</button>
+          <button type="button" class="chip" data-days="30">30 hari</button>
+          <button type="button" class="chip" data-days="90">90 hari</button>
+        </div>
+
+        <details class="advanced">
+          <summary>Pengaturan lanjutan</summary>
+          <label class="field">
+            <span>Masa tenggang pemulihan (hari)</span>
+            <input id="goalGrace" type="number" min="1" step="1" value="30" />
+            <small>Setelah tanggal target + masa tenggang ini, celengan yang terlupa bisa dipulihkan. Sebelum itu, tidak ada yang bisa membukanya — termasuk kamu.</small>
+          </label>
+        </details>
+
+        <div id="formErrors" class="form-errors" role="alert" hidden></div>
+
+        <button id="createBtn" class="btn btn-primary btn-block" type="submit">
+          Kunci ke celengan
+        </button>
+        <p class="form-hint" id="createHint">Hubungkan wallet Preview testnet dulu untuk mengunci.</p>
+      </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+      <div class="dashboard-head">
+        <h2>Celenganmu</h2>
+        <button id="refreshBtn" class="btn btn-ghost btn-small" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 12V6m0 6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Muat ulang
+        </button>
+      </div>
+
+      <div id="demoBanner" class="demo-banner" hidden>
+        <strong>Mode contoh.</strong> Ini data contoh untuk melihat tampilannya — bukan celengan sungguhan, bukan uang sungguhan.
+        <button id="exitDemoBtn" class="btn btn-small btn-ghost" type="button">Keluar dari contoh</button>
+      </div>
+
+      <div id="dashboardBody">
+        <!-- diisi app.js: empty state / loading / error / kartu tujuan -->
+      </div>
+
+      <p class="dashboard-foot" id="scriptAddressNote" hidden></p>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="how">
+    <h2>Cara kerjanya</h2>
+    <ol class="how-steps">
+      <li>
+        <span class="step-no">1</span>
+        <h3>Kunci</h3>
+        <p>ADA-mu masuk ke kontrak vesting linear ContractsLibrary (Aiken, Plutus V3) dengan jadwal: mulai sekarang, terbuka penuh di tanggal targetmu.</p>
+      </li>
+      <li>
+        <span class="step-no">2</span>
+        <h3>Terbuka bertahap</h3>
+        <p>Bagian yang sudah “matang” bisa diambil kapan saja. Sisanya tetap terkunci di celengan yang sama, jadwal tidak berubah, tujuan tidak bisa digabung.</p>
+      </li>
+      <li>
+        <span class="step-no">3</span>
+        <h3>Panen</h3>
+        <p>Di tanggal target, ambil semuanya. Kalau celengannya terlupa sampai lewat masa tenggang, pemiliknya bisa memulihkannya — itu satu-satunya jalan pulang, dan tidak pernah bisa dipakai untuk menarik lebih awal.</p>
+      </li>
+    </ol>
+    <p class="how-note">
+      Data chain dibaca lewat Koios Preview (tanpa API key). Transaksi dibangun
+      dengan builder resmi <code>@contracts-library/meshjs</code> dan ditandatangani
+      wallet CIP-30 kamu — aplikasi ini tidak pernah memegang kunci atau danamu.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Celengan — dibangun untuk Cardano DevX Hackathon di atas kontrak vesting linear ContractsLibrary. Preview testnet saja.</p>
+</footer>
+
+<!-- Wallet picker modal -->
+<div id="walletModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+    <div class="modal-head">
+      <h3 id="walletModalTitle">Pilih wallet</h3>
+      <button class="icon-btn" data-close-modal type="button" aria-label="Tutup">×</button>
+    </div>
+    <p class="modal-sub">Pastikan wallet-mu di jaringan <strong>Preview</strong> testnet (bukan Preprod, bukan Mainnet) dan punya tADA untuk dikunci + biaya transaksi.</p>
+    <div id="walletList" class="wallet-list"></div>
+    <div id="walletEmpty" class="wallet-empty" hidden>
+      <p><strong>Tidak ada wallet Cardano terdeteksi di browser ini.</strong></p>
+      <p>Pasang wallet CIP-30 seperti Eternl atau Lace, buat akun Preview testnet, lalu muat ulang halaman ini. Atau intip dulu tampilannya:</p>
+      <button id="walletEmptyDemo" class="btn btn-secondary" type="button">Lihat contoh</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div id="confirmModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <h3 id="confirmTitle">Konfirmasi</h3>
+      <button class="icon-btn" data-close-modal type="button" aria-label="Tutup">×</button>
+    </div>
+    <div id="confirmBody" class="confirm-body"></div>
+    <div class="modal-actions">
+      <button id="confirmCancel" class="btn btn-ghost" type="button">Batal</button>
+      <button id="confirmOk" class="btn btn-primary" type="button">Ya, lanjut</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

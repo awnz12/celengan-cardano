@@ -1,0 +1,37 @@
+{
+  "name": "celengan-off-chain",
+  "version": "0.0.0",
+  "description": "Celengan goal-savings vault \u2014 off-chain goal layer over ContractsLibrary linear vesting",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src/celengan.test.ts",
+    "e2e:local": "tsx scripts/e2e-local.mts"
+  },
+  "dependencies": {
+    "@contracts-library/meshjs": "^0.1.0",
+    "@meshsdk/common": "^1.9.0",
+    "@meshsdk/core": "^1.9.0",
+    "@meshsdk/core-cst": "^1.9.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^2.0.0"
+  }
+}

@@ -1,0 +1,35 @@
+# Build artifacts
+/target/
+build/
+dist/
+# Generated code (e.g. blueprint bundled into the off-chain library)
+*.generated.ts
+
+# Dependencies
+node_modules/
+
+# Environment
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Celengan rehearsal additions — secrets never enter git
+wallet/
+
+# Local E2E cluster state + blueprint artifact
+e2e-local/
+blueprint/plutus.json
+
+.env
+e2e-local/
+assets/demo-final/
+assets/demo-frames/
+assets/demo-draft.mp4

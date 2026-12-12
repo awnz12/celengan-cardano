@@ -1,0 +1,8 @@
+{
+  "address": "addr_test1vp6xv6gx4tzs0r5v644g85jemtr9wdrgltge6q6lfztjfagasgfhk",
+  "scriptAddress": "addr_test1wq3dukum8kmu960hemu584wg5mnxwxf3zsege9nkya4ghvg0mmkaq",
+  "splitTx": "92e922780a87365d35b167ba32b577908a2eb00ac1ec974825fc1f7609f52a8b",
+  "lockTx": "c5874e9c7bdb34405dc2712b1c21c863121c7ae18d23230b98201b328e431626",
+  "claimTx": "21708790f0d167ce5cb02835ec3c9c6c5f778a5f66702864fdeba6269f96f710",
+  "finalBalanceAda": "99.401464"
+}
